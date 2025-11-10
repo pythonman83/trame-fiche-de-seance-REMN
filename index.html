@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trame de Fiche de Séance Arduino - Guide REMN 2025</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary: #00979D;
+            --secondary: #005F73;
+            --accent: #4CAF50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px 0;
+        }
+
+        .container {
+            max-width: 1000px;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .header-section h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .header-section p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .content-section {
+            padding: 40px;
+        }
+
+        .intro-box {
+            background: linear-gradient(135deg, #e7f3ff, #fff);
+            border-left: 5px solid var(--primary);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 40px;
+        }
+
+        .intro-box h3 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .intro-box p {
+            color: #495057;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        .section-item {
+            background: #f8f9fa;
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .section-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-number {
+            background: var(--accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-description {
+            color: #495057;
+            line-height: 1.7;
+            margin-bottom: 0;
+            padding-left: 55px;
+        }
+
+        .section-description strong {
+            color: var(--secondary);
+        }
+
+        h2 {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin: 40px 0 25px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .tip-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+
+        .tip-box h4 {
+            color: #664d03;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .tip-box p {
+            color: #664d03;
+            margin-bottom: 0;
+        }
+
+        .footer-section {
+            background: var(--secondary);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .main-card {
+                box-shadow: none;
+            }
+        }
+
+        .category-label {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+
+        .download-section {
+            background: linear-gradient(135deg, #d1f3e0, #fff);
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .download-section h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .btn-download {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-download:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-card">
+            
+            <!-- HEADER -->
+            <div class="header-section">
+                <h1><i class="bi bi-clipboard-check"></i> Trame de fiche de séance Arduino</h1>
+                <p>Guide pour les stagiaires REMN 2025</p>
+                <p class="mt-3" style="font-size: 0.95rem;">
+                    <i class="bi bi-building"></i> MODE 83 - Draguignan
+                </p>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="content-section">
+                
+                <!-- INTRODUCTION -->
+                <div class="intro-box">
+                    <h3><i class="bi bi-info-circle-fill me-2"></i>À propos de cette trame</h3>
+                    <p>
+                        Ce document présente les <strong>17 sections essentielles</strong> à inclure dans une fiche de séance 
+                        d'animation Arduino pour votre certification REMN.<br> Cette structure a été conçue pour couvrir tous les 
+                        aspects pédagogiques, techniques et organisationnels nécessaires à la présentation devant un jury.
+                    </p>
+                    <p class="mt-2">
+                        <strong>💡 Conseil :</strong> <br> Suivez cette trame pour structurer votre propre fiche de séance. <br>
+                        Chaque section est indispensable pour démontrer votre professionnalisme et votre maîtrise du projet.
+                    </p>
+                </div>
+
+                <h2><i class="bi bi-list-ol me-2"></i>Les 17 Parties d'une fiche de séance Arduino</h2>
+
+                <!-- SECTION 1 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">1</span>
+                        <span>Contexte du Projet</span>
+                        <span class="category-label">Essentiel</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Présentation générale du projet, son thème (ex: carrefour intelligent), 
+                        pourquoi vous avez choisi ce sujet, et comment il s'inscrit dans la médiation numérique. 
+                        Expliquez le lien avec une problématique réelle (sécurité routière, IoT, domotique...).
+                        <br><br>
+                        <strong>Objectif :</strong> Justifier la pertinence pédagogique et sociétale de votre animation.
+                    </div>
+                </div>
+
+                <!-- SECTION 2 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">2</span>
+                        <span>Objectifs pédagogiques</span>
+                        <span class="category-label">Essentiel</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Liste claire et précise de ce que les participants vont apprendre. 
+                        Distinguez les objectifs techniques (câbler un circuit, programmer Arduino) et les compétences transversales 
+                        (travail en équipe, résolution de problèmes, créativité).
+                        <br><br>
+                        <strong>Objectif :</strong> Définir les acquis d'apprentissage mesurables de l'atelier.
+                    </div>
+                </div>
+
+                <!-- SECTION 3 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">3</span>
+                        <span>Public Cible</span>
+                        <span class="category-label">Important</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Tranche d'âge (ex: adolescents 13-18 ans), niveau de compétence 
+                        (débutant, intermédiaire), nombre de participants recommandé (ex: 6-12 personnes en binômes), 
+                        prérequis nécessaires ou non.
+                        <br><br>
+                        <strong>Objectif :</strong> Adapter le contenu et la pédagogie au public visé.
+                    </div>
+                </div>
+
+                <!-- SECTION 4 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">4</span>
+                        <span>Matériel Nécessaire</span>
+                        <span class="category-label">Essentiel</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Inventaire complet des composants avec quantités précises 
+                        (Arduino Uno, breadboard, LEDs, résistances, fils...), références exactes des pièces, 
+                        budget approximatif par kit, et où se procurer le matériel.
+                        <br><br>
+                        <strong>Objectif :</strong> Permettre la réplication du projet et faciliter la commande du matériel.
+                    </div>
+                </div>
+
+                <!-- SECTION 5 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">5</span>
+                        <span>Schéma de câblage</span>
+                        <span class="category-label">Essentiel</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Schéma du circuit (réalisé sur Tinkercad ou Fritzing), 
+                        accompagné d'un tableau détaillant chaque connexion (quel composant, quelle pin Arduino, quelle couleur de fil). 
+                        Ajoutez des photos ou captures d'écran claires.
+                        <br><br>
+                        <strong>Objectif :</strong> Guider visuellement le câblage et éviter les erreurs de montage.
+                    </div>
+                </div>
+
+                <!-- SECTION 6 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">6</span>
+                        <span>Code Arduino principal</span>
+                        <span class="category-label">Essentiel</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Code source complet au format .ino, entièrement commenté en français 
+                        pour expliquer chaque ligne ou bloc de code. Utilisez une coloration syntaxique pour la lisibilité. 
+                        Ajoutez un bouton "Copier le code" si c'est un document web.
+                        <br><br>
+                        <strong>Objectif :</strong> Fournir un code fonctionnel et pédagogique, prêt à être téléversé.
+                    </div>
+                </div>
+
+                <!-- SECTION 7 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">7</span>
+                        <span>Code de test rapide (Bonus)</span>
+                        <span class="category-label">Recommandé</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Programme simplifié pour tester rapidement les composants un par un 
+                        (ex: allumer chaque LED individuellement pour vérifier qu'elles fonctionnent). 
+                        Utile pour le dépannage.
+                        <br><br>
+                        <strong>Objectif :</strong> Faciliter le diagnostic des problèmes de câblage ou de composants défectueux.
+                    </div>
+                </div>
+
+                <!-- SECTION 8 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">8</span>
+                        <span>Simulateur interactif</span>
+                        <span class="category-label">Bonus</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Si votre fiche est en HTML, créez une démonstration interactive 
+                        avec des LED animées et des boutons cliquables simulant le fonctionnement réel du projet. 
+                        Sinon, intégrez un lien vers une simulation Tinkercad.
+                        <br><br>
+                        <strong>Objectif :</strong> Démontrer visuellement le résultat attendu et impressionner le jury.
+                    </div>
+                </div>
+
+                <!-- SECTION 9 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">9</span>
+                        <span>Déroulement de la séance (Timeline)</span>
+                        <span class="category-label">Essentiel</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Découpage chronologique de l'atelier en phases 
+                        (ex: Introduction 20min, Câblage 30min, Programmation 30min, Personnalisation 20min, Restitution 20min). 
+                        Pour chaque phase : durée, activités, objectifs.
+                        <br><br>
+                        <strong>Objectif :</strong> Montrer votre capacité à organiser et structurer une animation dans le temps.
+                    </div>
+                </div>
+
+                <!-- SECTION 10 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">10</span>
+                        <span>Conseils d'animation</span>
+                        <span class="category-label">Important</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Bonnes pratiques pédagogiques (encourager, valoriser, laisser chercher), 
+                        pièges à éviter (aller trop vite, faire à la place des participants, utiliser un jargon complexe), 
+                        postures d'animation recommandées.
+                        <br><br>
+                        <strong>Objectif :</strong> Prouver votre réflexion pédagogique et votre expérience d'animation.
+                    </div>
+                </div>
+
+                <!-- SECTION 11 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">11</span>
+                        <span>Compétences REMN développées</span>
+                        <span class="category-label">Essentiel</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Tableau faisant le lien entre votre atelier et le référentiel 
+                        du titre professionnel REMN : CCP1 (Développer des projets numériques), CCP2 (Accompagner vers l'autonomie), 
+                        CCP3 (Animer un espace). Listez aussi les compétences techniques et transversales.
+                        <br><br>
+                        <strong>Objectif :</strong> Justifier la conformité de votre projet avec les exigences de la certification.
+                    </div>
+                </div>
+
+                <!-- SECTION 12 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">12</span>
+                        <span>Problèmes courants et solutions</span>
+                        <span class="category-label">Important</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Tableau de troubleshooting listant les pannes fréquentes 
+                        (ex: LED qui ne s'allume pas, erreur de compilation, affichage bizarre...), 
+                        leurs causes probables et les solutions à appliquer.
+                        <br><br>
+                        <strong>Objectif :</strong> Anticiper les difficultés et montrer votre capacité à résoudre les problèmes.
+                    </div>
+                </div>
+
+                <!-- SECTION 13 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">13</span>
+                        <span>Adaptations pédagogiques</span>
+                        <span class="category-label">Recommandé</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Propositions pour adapter l'atelier à différents publics : 
+                        version simplifiée pour enfants, version avancée pour adultes expérimentés, 
+                        adaptations pour personnes en situation de handicap, variantes thématiques.
+                        <br><br>
+                        <strong>Objectif :</strong> Démontrer votre flexibilité pédagogique et votre sens de l'inclusion.
+                    </div>
+                </div>
+
+                <!-- SECTION 14 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">14</span>
+                        <span>Prolongements et évolutions possibles</span>
+                        <span class="category-label">Recommandé</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Idées pour enrichir le projet (ajout de capteurs, connexion IoT, 
+                        création d'une maquette physique, programmation d'un menu interactif...). 
+                        Proposez 3 niveaux : débutant, intermédiaire, avancé.
+                        <br><br>
+                        <strong>Objectif :</strong> Montrer que votre projet peut évoluer et engager les participants sur le long terme.
+                    </div>
+                </div>
+
+                <!-- SECTION 15 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">15</span>
+                        <span>Évaluation et Feedback</span>
+                        <span class="category-label">Essentiel</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Grille d'évaluation des participants (critères de réussite), 
+                        questionnaire de satisfaction post-atelier (5 questions minimum), 
+                        indicateurs de performance pour mesurer l'efficacité de l'animation.
+                        <br><br>
+                        <strong>Objectif :</strong> Mesurer l'atteinte des objectifs et collecter des retours pour améliorer l'atelier.
+                    </div>
+                </div>
+
+                <!-- SECTION 16 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">16</span>
+                        <span>Ressources complémentaires</span>
+                        <span class="category-label">Important</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Liens vers des sites utiles (arduino.cc, tinkercad.com), 
+                        tutoriels vidéo recommandés, livres de référence, forums d'entraide, 
+                        documentation technique des composants.
+                        <br><br>
+                        <strong>Objectif :</strong> Permettre aux participants de continuer à apprendre en autonomie après l'atelier.
+                    </div>
+                </div>
+
+                <!-- SECTION 17 -->
+                <div class="section-item">
+                    <div class="section-title">
+                        <span class="section-number">17</span>
+                        <span>Sécurité et précautions</span>
+                        <span class="category-label">Important</span>
+                    </div>
+                    <div class="section-description">
+                        <strong>Ce qu'il faut inclure :</strong> Règles de sécurité électrique (ne jamais brancher/débrancher sous tension, 
+                        respecter les polarités, ne pas toucher les composants chauds), 
+                        précautions pour manipuler les composants fragiles, gestes de premiers secours si besoin.
+                        <br><br>
+                        <strong>Objectif :</strong> Garantir la sécurité des participants et montrer votre sens des responsabilités.
+                    </div>
+                </div>
+
+                <!-- CONSEIL PRATIQUE -->
+                <div class="tip-box">
+                    <h4><i class="bi bi-lightbulb-fill me-2"></i>Conseil pour la réalisation</h4>
+                    <p>
+                        <strong>Commencez par les sections essentielles</strong> (1, 2, 4, 5, 6, 9, 11, 15), 
+                        puis ajoutez progressivement les sections recommandées et bonus. 
+                        Chaque section doit être <strong>claire, concise et illustrée</strong> (captures d'écran, photos, schémas). 
+                        Privilégiez un format <strong>HTML interactif</strong> ou <strong>PDF professionnel</strong> 
+                        pour votre présentation devant le jury.
+                    </p>
+                </div>
+
+                <!-- DOWNLOAD SECTION -->
+                <div class="download-section">
+                    <h4><i class="bi bi-file-earmark-arrow-down me-2"></i>Utilisation de cette trame</h4>
+                    <p class="mb-3">
+                        Utilisez cette structure comme guide pour créer votre propre fiche de séance Arduino. 
+                        Adaptez chaque section à votre projet spécifique et à votre public cible.
+                    </p>
+                    <button class="btn-download" onclick="window.print()">
+                        <i class="bi bi-printer-fill"></i>
+                        Imprimer cette trame
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="footer-section">
+                <p class="mb-1">
+                    <strong>MODE 83</strong> - Centre de formation MODE 83 - Médiation Numérique
+                </p>
+                <p class="mb-0">
+                    <i class="bi bi-geo-alt-fill"></i> Draguignan (83) | 
+                    <i class="bi bi-calendar-event"></i> Formation REMN 2025
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
